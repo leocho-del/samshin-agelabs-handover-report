@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>삼신·에이지엣랩스·에스더포뮬러 광고 인수인계 리포트</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #60717d;
+      --line: #dce5e9;
+      --paper: #f6f9fa;
+      --white: #ffffff;
+      --blue: #266fbc;
+      --blue-soft: #e7f0fb;
+      --green: #16805f;
+      --green-soft: #e3f4ed;
+      --amber: #bc7900;
+      --amber-soft: #fff0c9;
+      --red: #c34d43;
+      --red-soft: #fae5e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eaf0f3;
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    main {
+      display: grid;
+      gap: 24px;
+      padding: 24px;
+      justify-items: center;
+    }
+
+    .filter-bar {
+      width: min(1440px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(23, 33, 43, 0.08);
+    }
+
+    .filter-title {
+      display: grid;
+      gap: 3px;
+    }
+
+    .filter-title strong {
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 950;
+    }
+
+    .filter-title span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    select {
+      min-width: 150px;
+      height: 34px;
+      padding: 0 32px 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f9fbfc;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .empty-row td {
+      display: none;
+      padding: 16px 12px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 850;
+    }
+
+    .empty-row.is-visible td { display: table-cell; }
+
+    .page {
+      width: min(1440px, 100%);
+      min-height: 900px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 18px 56px rgba(23, 33, 43, 0.12);
+      overflow: hidden;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      padding: 24px 28px 17px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #ffffff 0%, #f7fbfa 54%, #f8f9fd 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 33px;
+      line-height: 1.16;
+      font-weight: 900;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: 680px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .content {
+      padding: 18px 28px 22px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      min-height: 112px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .kpi strong {
+      display: block;
+      margin: 8px 0 5px;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .kpi p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+    .flat { color: var(--amber); }
+
+    .board {
+      display: grid;
+      grid-template-columns: minmax(840px, 1fr) 360px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .board.wide {
+      grid-template-columns: minmax(920px, 1fr) 330px;
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .section h2 {
+      margin: 0;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfd;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #edf2f4;
+      text-align: right;
+      font-size: 11.5px;
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      background: #f8fbfc;
+      font-weight: 900;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: inherit;
+    }
+
+    tbody tr:nth-child(even) td { background: #fbfdfe; }
+    tbody tr:nth-child(even) td:first-child { background: #fbfdfe; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .highlight-quarter td {
+      background: #f0f7ff !important;
+      border-top: 1px solid #c8dcf3;
+      border-bottom: 1px solid #c8dcf3;
+      font-weight: 850;
+    }
+
+    .highlight-quarter td:first-child {
+      background: #f0f7ff !important;
+    }
+
+    .highlight-quarter td:nth-child(2) {
+      color: var(--blue);
+      font-weight: 950;
+    }
+
+    .bar-table {
+      min-width: 1080px;
+    }
+
+    .bar-cell {
+      min-width: 170px;
+    }
+
+    .bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: #edf3f5;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bar.da { background: var(--blue); }
+    .bar.msg { background: var(--green); }
+
+    .note-list {
+      display: grid;
+      gap: 10px;
+      padding: 12px 14px 14px;
+    }
+
+    .note {
+      padding-left: 10px;
+      border-left: 4px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.48;
+      font-weight: 700;
+    }
+
+    .note b {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .note a {
+      color: var(--blue);
+      font-weight: 950;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(38, 111, 188, 0.32);
+    }
+
+    .note.green { border-color: var(--green); }
+    .note.blue { border-color: var(--blue); }
+    .note.amber { border-color: var(--amber); }
+    .note.red { border-color: var(--red); }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 14px 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 5px;
+      border-radius: 50%;
+    }
+
+    .legend .da-dot { background: var(--blue); }
+    .legend .msg-dot { background: var(--green); }
+
+    .small-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mini {
+      min-height: 96px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .mini strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .mini p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      justify-content: center;
+      min-width: 50px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-weight: 950;
+    }
+
+    .pill.high { color: #0b5d45; background: var(--green-soft); }
+    .pill.mid { color: #765000; background: var(--amber-soft); }
+    .pill.low { color: #9b332d; background: var(--red-soft); }
+    .pill.blank { color: var(--muted); background: #eef3f5; }
+
+    .rowhead {
+      display: grid;
+      gap: 4px;
+      min-width: 152px;
+    }
+
+    .adv { font-size: 13px; font-weight: 900; }
+    .sub {
+      display: block;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .product {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 22px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .product.da { color: #174b82; background: var(--blue-soft); }
+    .product.msg { color: #12644d; background: var(--green-soft); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 28px 18px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .page-break { break-before: page; }
+
+    @media (max-width: 1180px) {
+      main { padding: 12px; }
+      .filter-bar { grid-template-columns: 1fr; }
+      .filter-controls { justify-content: flex-start; }
+      header { grid-template-columns: 1fr; }
+      .chips { justify-content: flex-start; }
+      .kpis, .small-grid { grid-template-columns: 1fr; }
+      .board, .board.wide { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      main { padding: 0; gap: 0; }
+      .filter-bar { display: none; }
+      .page {
+        width: 100%;
+        min-height: 100vh;
+        border: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      header, .content, footer { padding-left: 18px; padding-right: 18px; }
+      th, td { padding: 6px 7px; font-size: 10px; }
+      .note, .mini p { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="filter-bar" aria-label="리포트 필터">
+      <div class="filter-title">
+        <strong>리포트 보기 조건</strong>
+        <span>광고주와 기간은 두 페이지에, 상품 선택은 2Page 효율표에 적용됩니다.</span>
+      </div>
+      <div class="filter-controls">
+        <div class="field">
+          <label for="advertiserFilter">광고주</label>
+          <select id="advertiserFilter">
+            <option value="all">전체 광고주</option>
+            <option value="에이지엣랩스">에이지엣랩스</option>
+            <option value="삼신(올록담)">삼신(올록담)</option>
+            <option value="에스더포뮬러">에스더포뮬러</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="periodFilter">기간</label>
+          <select id="periodFilter">
+            <option value="all">전체 기간</option>
+            <option value="25Q1">2025 Q1</option>
+            <option value="25Q2">2025 Q2</option>
+            <option value="25Q3">2025 Q3</option>
+            <option value="25Q4">2025 Q4</option>
+            <option value="26Q1">2026 Q1</option>
+            <option value="26Q2">2026 Q2 MTD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productFilter">상품</label>
+          <select id="productFilter">
+            <option value="all">DA + 메시지</option>
+            <option value="DA">DA</option>
+            <option value="메시지">메시지</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <header>
+        <div>
+          <p class="eyebrow">Page 1 · Execution Summary</p>
+          <h1>삼신(올록담) / 에이지엣랩스 / 에스더포뮬러<br>광고주별 분기 집행 현황</h1>
+        </div>
+        <div class="chips">
+          <span class="chip">대상: 삼신(올록담) · 에이지엣랩스 · 에스더포뮬러</span>
+          <span class="chip">삼신(올록담)은 통합 집계</span>
+          <span class="chip">기간: 2025 Q1~Q4, 2026 Q1~Q2</span>
+          <span class="chip">26Q2: 2026-06-23 MTD</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="kpis">
+          <article class="kpi">
+            <span>26Q2 유상광고비</span>
+            <strong>24.0억</strong>
+            <p>3개 그룹 합산, 무상캐시 제외. 에이지엣랩스 26Q2는 총소진 10.2억 중 유상 7.9억으로 확인.</p>
+          </article>
+          <article class="kpi">
+            <span>YoY 성장</span>
+            <strong class="up">+505%</strong>
+            <p>26Q2 vs 25Q2 유상광고비 기준. 26Q1은 25Q1 대비 +593%.</p>
+          </article>
+          <article class="kpi">
+            <span>26Q2 DA 비중</span>
+            <strong>87.6%</strong>
+            <p>유상광고비 기준으로도 전체 집행은 DA 중심. 에스더포뮬러만 메시지 비중이 유의미하게 남아 있습니다.</p>
+          </article>
+          <article class="kpi">
+            <span>26Q2 메시지 비중</span>
+            <strong class="flat">12.4%</strong>
+            <p>대부분 에스더포뮬러 메시지 집행에서 발생. 삼신(올록담)/에이지엣랩스는 DA 중심.</p>
+          </article>
+        </div>
+
+        <div class="board wide">
+          <section class="section">
+            <h2>광고주별 분기 유상광고비 및 DA/메시지 비중</h2>
+            <div class="legend">
+              <span><i class="da-dot"></i>DA</span>
+              <span><i class="msg-dot"></i>메시지</span>
+            </div>
+            <div class="table-wrap">
+              <table id="spendTable" class="bar-table">
+                <thead>
+                  <tr>
+                    <th>광고주</th>
+                    <th>분기</th>
+                    <th>유상광고비</th>
+                    <th>DA 비중</th>
+                    <th>메시지 비중</th>
+                    <th class="bar-cell">집행 믹스</th>
+                    <th>YoY</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="adv">에이지엣랩스</span></td>
+                    <td>25Q1</td>
+                    <td>0.9억</td>
+                    <td>80.5%</td>
+                    <td>19.5%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:80.5%"></span><span class="bar msg" style="width:19.5%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">에이지엣랩스</span></td>
+                    <td>25Q2</td>
+                    <td>1.4억</td>
+                    <td>79.6%</td>
+                    <td>20.4%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:79.6%"></span><span class="bar msg" style="width:20.4%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">에이지엣랩스</span></td>
+                    <td>25Q3</td>
+                    <td>2.2억</td>
+                    <td>96.0%</td>
+                    <td>4.0%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:96%"></span><span class="bar msg" style="width:4%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">에이지엣랩스</span></td>
+                    <td>25Q4</td>
+                    <td>6.6억</td>
+                    <td>95.6%</td>
+                    <td>4.4%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:95.6%"></span><span class="bar msg" style="width:4.4%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr class="highlight-quarter">
+                    <td><span class="adv">에이지엣랩스</span></td>
+                    <td>26Q1</td>
+                    <td>8.1억</td>
+                    <td>97.3%</td>
+                    <td>2.7%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:97.3%"></span><span class="bar msg" style="width:2.7%"></span></div></td>
+                    <td><span class="pill high">+776%</span></td>
+                  </tr>
+                  <tr class="highlight-quarter">
+                    <td><span class="adv">에이지엣랩스</span></td>
+                    <td>26Q2</td>
+                    <td>7.9억</td>
+                    <td>97.0%</td>
+                    <td>3.0%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:97%"></span><span class="bar msg" style="width:3%"></span></div></td>
+                    <td><span class="pill high">+455%</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">삼신(올록담)</span><span class="sub">통합 법인 기준</span></td>
+                    <td>25Q1</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:0%"></span><span class="bar msg" style="width:0%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">삼신(올록담)</span><span class="sub">통합 법인 기준</span></td>
+                    <td>25Q2</td>
+                    <td>0.1억</td>
+                    <td>98.0%</td>
+                    <td>2.0%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:98%"></span><span class="bar msg" style="width:2%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">삼신(올록담)</span><span class="sub">통합 법인 기준</span></td>
+                    <td>25Q3</td>
+                    <td>5.7억</td>
+                    <td>99.9%</td>
+                    <td>0.1%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:99.9%"></span><span class="bar msg" style="width:0.1%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">삼신(올록담)</span><span class="sub">통합 법인 기준</span></td>
+                    <td>25Q4</td>
+                    <td>9.4억</td>
+                    <td>99.8%</td>
+                    <td>0.2%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:99.8%"></span><span class="bar msg" style="width:0.2%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr class="highlight-quarter">
+                    <td><span class="adv">삼신(올록담)</span><span class="sub">통합 법인 기준</span></td>
+                    <td>26Q1</td>
+                    <td>9.6억</td>
+                    <td>100.0%</td>
+                    <td>0.0%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:100%"></span><span class="bar msg" style="width:0%"></span></div></td>
+                    <td><span class="pill blank">비교불가</span></td>
+                  </tr>
+                  <tr class="highlight-quarter">
+                    <td><span class="adv">삼신(올록담)</span><span class="sub">통합 법인 기준</span></td>
+                    <td>26Q2</td>
+                    <td>9.0억</td>
+                    <td>99.7%</td>
+                    <td>0.3%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:99.7%"></span><span class="bar msg" style="width:0.3%"></span></div></td>
+                    <td><span class="pill high">+9,536%</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">에스더포뮬러</span></td>
+                    <td>25Q1</td>
+                    <td>2.3억</td>
+                    <td>0.2%</td>
+                    <td>99.8%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:0.2%"></span><span class="bar msg" style="width:99.8%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">에스더포뮬러</span></td>
+                    <td>25Q2</td>
+                    <td>2.5억</td>
+                    <td>1.5%</td>
+                    <td>98.5%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:1.5%"></span><span class="bar msg" style="width:98.5%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">에스더포뮬러</span></td>
+                    <td>25Q3</td>
+                    <td>3.5억</td>
+                    <td>6.4%</td>
+                    <td>93.6%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:6.4%"></span><span class="bar msg" style="width:93.6%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr>
+                    <td><span class="adv">에스더포뮬러</span></td>
+                    <td>25Q4</td>
+                    <td>4.8억</td>
+                    <td>23.8%</td>
+                    <td>76.2%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:23.8%"></span><span class="bar msg" style="width:76.2%"></span></div></td>
+                    <td>-</td>
+                  </tr>
+                  <tr class="highlight-quarter">
+                    <td><span class="adv">에스더포뮬러</span></td>
+                    <td>26Q1</td>
+                    <td>4.9억</td>
+                    <td>47.5%</td>
+                    <td>52.5%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:47.5%"></span><span class="bar msg" style="width:52.5%"></span></div></td>
+                    <td><span class="pill high">+111%</span></td>
+                  </tr>
+                  <tr class="highlight-quarter">
+                    <td><span class="adv">에스더포뮬러</span></td>
+                    <td>26Q2</td>
+                    <td>7.2억</td>
+                    <td>62.0%</td>
+                    <td>38.0%</td>
+                    <td><div class="bar-track"><span class="bar da" style="width:62%"></span><span class="bar msg" style="width:38%"></span></div></td>
+                    <td><span class="pill high">+191%</span></td>
+                  </tr>
+                  <tr class="empty-row" data-empty="spend">
+                    <td colspan="7">선택한 조건에 해당하는 집행 데이터가 없습니다.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="section">
+            <h2>인수인계 요약</h2>
+            <div class="note-list">
+              <div class="note blue"><b>DA 집중 대응 방향</b>에이지엣랩스와 삼신(올록담)은 DA 편중이 커서 MSG 예산 배분 목표를 별도 관리해야 합니다. 카카오싱크 기반 오가닉 톡채널 친구 확보를 핵심 연결 목표로 두는 방향입니다.</div>
+              <div class="note green"><b>YoY 성장 해석</b>26Q2 합산 유상광고비는 24.0억으로 25Q2 대비 +505%. 삼신(올록담)은 25Q2 모수가 작아 성장률이 과대하게 보입니다.</div>
+              <div class="note red"><b>기타</b>삼신(올록담) 26Q1 DA ROAS 급등은 NPAY로 수집하는 전환 데이터 과집계로 확인되어 이상치로 분리했습니다. <a href="https://kakao.agit.in/g/300014479/wall/455399592#comment_panel_455904159" target="_blank" rel="noopener">Agit</a></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="small-grid">
+          <article class="mini">
+            <strong>에이지엣랩스</strong>
+            <p>25Q4 이후 DA 유상 집행이 6억~8억대로 확대. 26Q2 유상광고비는 7.9억이며 DA 비중 97.0%입니다.</p>
+          </article>
+          <article class="mini">
+            <strong>삼신(올록담)</strong>
+            <p>25Q3부터 DA 대규모 집행이 시작. 26Q2 유상광고비는 9.0억으로 전년 같은 분기 대비 큰 폭 성장입니다.</p>
+          </article>
+          <article class="mini">
+            <strong>에스더포뮬러</strong>
+            <p>25년에는 메시지 중심이었지만 26Q2에는 DA 비중이 62.0%까지 상승. 믹스 전환이 가장 뚜렷합니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <footer>
+        <span>집계 기준: 광고비는 무상캐시를 제외한 유상광고비(dsp_cash_amount), 메시지는 발송 또는 소진 발생분.</span>
+        <span>삼신(올록담)은 통합 그룹으로 처리. 26Q2는 2026-06-23까지.</span>
+      </footer>
+    </section>
+
+    <section class="page page-break">
+      <header>
+        <div>
+          <p class="eyebrow">Page 2 · Efficiency Summary</p>
+          <h1>DA / 메시지 광고집행 효율<br>CTR · CPC · ROAS 비교</h1>
+        </div>
+        <div class="chips">
+          <span class="chip">ROAS: 1day 구매금액 / 유상광고비</span>
+          <span class="chip">CTR: DA 클릭/유효노출, 메시지 클릭/발송</span>
+          <span class="chip">CPC: 소진액/클릭</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="kpis">
+          <article class="kpi">
+            <span>26Q2 에이지엣랩스</span>
+            <strong>메시지 1,493%</strong>
+            <p>DA ROAS 92% 대비 메시지 효율이 높지만, 메시지 유상광고비는 2,377만 수준입니다.</p>
+          </article>
+          <article class="kpi">
+            <span>26Q2 삼신(올록담)</span>
+            <strong>DA 259%</strong>
+            <p>26Q1 ROAS 25,499%는 NPAY 전환 데이터 과집계 영향. 26Q2에는 정상 범위로 회귀했습니다.</p>
+          </article>
+          <article class="kpi">
+            <span>26Q2 에스더포뮬러</span>
+            <strong>메시지 413%</strong>
+            <p>메시지는 안정적이나 DA ROAS는 90%. DA 확대 구간의 효율 확인이 핵심입니다.</p>
+          </article>
+          <article class="kpi">
+            <span>26Q2 공통 흐름</span>
+            <strong class="flat">DA 확대</strong>
+            <p>광고비 성장은 DA가 견인. 메시지는 상대적으로 고ROAS이나 광고주별 규모 차가 큽니다.</p>
+          </article>
+        </div>
+
+        <div class="board">
+          <section class="section">
+            <h2>분기별 ROAS(%) 및 26Q2 보조지표</h2>
+            <div class="table-wrap">
+              <table id="efficiencyTable">
+                <thead>
+                  <tr>
+                    <th>광고주 / 상품</th>
+                    <th>25Q1</th>
+                    <th>25Q2</th>
+                    <th>25Q3</th>
+                    <th>25Q4</th>
+                    <th>26Q1</th>
+                    <th>26Q2</th>
+                    <th>26Q2 CTR</th>
+                    <th>26Q2 CPC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="rowhead"><span class="adv">에이지엣랩스</span><span class="product da">DA</span></div></td>
+                    <td><span class="pill mid">278%</span></td>
+                    <td><span class="pill mid">277%</span></td>
+                    <td><span class="pill low">130%</span></td>
+                    <td><span class="pill low">173%</span></td>
+                    <td><span class="pill low">146%</span></td>
+                    <td><span class="pill low">92%</span></td>
+                    <td>0.2%</td>
+                    <td>895원</td>
+                  </tr>
+                  <tr>
+                    <td><div class="rowhead"><span class="adv">에이지엣랩스</span><span class="product msg">메시지</span></div></td>
+                    <td><span class="pill high">3,152%</span></td>
+                    <td><span class="pill high">2,831%</span></td>
+                    <td><span class="pill high">5,826%</span></td>
+                    <td><span class="pill high">1,737%</span></td>
+                    <td><span class="pill high">1,520%</span></td>
+                    <td><span class="pill high">1,493%</span></td>
+                    <td>1.5%</td>
+                    <td>839원</td>
+                  </tr>
+                  <tr>
+                    <td><div class="rowhead"><span class="adv">삼신(올록담)</span><span class="product da">DA</span></div></td>
+                    <td>-</td>
+                    <td><span class="pill low">136%</span></td>
+                    <td><span class="pill high">962%</span></td>
+                    <td><span class="pill high">848%</span></td>
+                    <td><span class="pill high">25,499%</span></td>
+                    <td><span class="pill mid">259%</span></td>
+                    <td>0.4%</td>
+                    <td>207원</td>
+                  </tr>
+                  <tr>
+                    <td><div class="rowhead"><span class="adv">삼신(올록담)</span><span class="product msg">메시지</span></div></td>
+                    <td>-</td>
+                    <td><span class="pill high">1,040%</span></td>
+                    <td><span class="pill high">7,107%</span></td>
+                    <td><span class="pill high">4,991%</span></td>
+                    <td>-</td>
+                    <td><span class="pill high">976%</span></td>
+                    <td>4.0%</td>
+                    <td>494원</td>
+                  </tr>
+                  <tr>
+                    <td><div class="rowhead"><span class="adv">에스더포뮬러</span><span class="product da">DA</span></div></td>
+                    <td><span class="pill low">50%</span></td>
+                    <td><span class="pill low">69%</span></td>
+                    <td><span class="pill low">43%</span></td>
+                    <td><span class="pill low">108%</span></td>
+                    <td><span class="pill low">78%</span></td>
+                    <td><span class="pill low">90%</span></td>
+                    <td>0.3%</td>
+                    <td>328원</td>
+                  </tr>
+                  <tr>
+                    <td><div class="rowhead"><span class="adv">에스더포뮬러</span><span class="product msg">메시지</span></div></td>
+                    <td><span class="pill mid">533%</span></td>
+                    <td><span class="pill mid">447%</span></td>
+                    <td><span class="pill mid">462%</span></td>
+                    <td><span class="pill mid">462%</span></td>
+                    <td><span class="pill mid">427%</span></td>
+                    <td><span class="pill mid">413%</span></td>
+                    <td>1.5%</td>
+                    <td>964원</td>
+                  </tr>
+                  <tr class="empty-row" data-empty="efficiency">
+                    <td colspan="9">선택한 조건에 해당하는 효율 데이터가 없습니다.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="section">
+            <h2>효율 인수인계 메모</h2>
+            <div class="note-list">
+              <div class="note green"><b>메시지 효율</b>에이지엣랩스 메시지 ROAS가 가장 높고, 삼신(올록담)도 고효율입니다. 에스더포뮬러는 400% 안팎으로 안정적입니다.</div>
+              <div class="note blue"><b>DA 효율</b>26Q2 기준 DA ROAS는 삼신(올록담) 259%, 에이지엣랩스 92%, 에스더포뮬러 90%입니다.</div>
+              <div class="note red"><b>삼신 26Q1 이상치</b>삼신(올록담) 26Q1 DA 구매금액 2,436억 수준으로 ROAS 25,499%가 산출됩니다. 내부 피드백상 NPAY로 수집하는 전환 데이터 과집계로 확인되어 추세 해석 시 제외해야 합니다. <a href="https://kakao.agit.in/g/300014479/wall/455399592#comment_panel_455904159" target="_blank" rel="noopener">Agit</a></div>
+              <div class="note amber"><b>에스더포뮬러 전환점</b>메시지 중심 광고주였으나 26Q2 DA 비중이 62.0%까지 상승했습니다. 집행 구조와 효율 구조가 동시에 바뀐 케이스입니다.</div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="small-grid">
+          <article class="mini">
+            <strong>에이지엣랩스 효율 흐름</strong>
+            <p>DA는 25Q1~Q2 270%대에서 26Q2 92%로 하락. 메시지는 26Q2 1,493%로 높은 회수율을 유지했습니다.</p>
+          </article>
+          <article class="mini">
+            <strong>삼신(올록담) 효율 흐름</strong>
+            <p>DA는 26Q1 이상치 이후 26Q2 259%로 정상화. 메시지는 집행 규모가 작지만 ROAS는 높은 편입니다.</p>
+          </article>
+          <article class="mini">
+            <strong>에스더포뮬러 효율 흐름</strong>
+            <p>메시지 ROAS는 25Q1 533%에서 26Q2 413%로 완만히 하락. DA는 집행 확대에도 100% 미만입니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <footer>
+        <span>효율 지표: CTR, CPC, ROAS(1day / 유상광고비). 메시지는 발송 또는 소진 발생분 기준.</span>
+        <span>에스더포뮬러는 법인명 에스더포뮬러 주식회사 기준으로 포함.</span>
+      </footer>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const advertiserFilter = document.getElementById("advertiserFilter");
+      const periodFilter = document.getElementById("periodFilter");
+      const productFilter = document.getElementById("productFilter");
+      const spendTable = document.getElementById("spendTable");
+      const efficiencyTable = document.getElementById("efficiencyTable");
+      const quarterCellIndex = {
+        "25Q1": 1,
+        "25Q2": 2,
+        "25Q3": 3,
+        "25Q4": 4,
+        "26Q1": 5,
+        "26Q2": 6
+      };
+
+      const getAdvertiser = (text) => {
+        if (text.includes("삼신")) return "삼신(올록담)";
+        if (text.includes("에이지엣랩스")) return "에이지엣랩스";
+        if (text.includes("에스더포뮬러")) return "에스더포뮬러";
+        return "";
+      };
+
+      const getProduct = (text) => {
+        if (text.includes("메시지")) return "메시지";
+        if (text.includes("DA")) return "DA";
+        return "";
+      };
+
+      const setEmptyRow = (table, visibleCount) => {
+        const emptyRow = table.querySelector(".empty-row");
+        if (emptyRow) emptyRow.classList.toggle("is-visible", visibleCount === 0);
+      };
+
+      const filterSpendTable = (advertiser, period) => {
+        let visibleCount = 0;
+        spendTable.querySelectorAll("tbody tr:not(.empty-row)").forEach((row) => {
+          const rowAdvertiser = getAdvertiser(row.cells[0].textContent);
+          const rowPeriod = row.cells[1].textContent.trim();
+          const isVisible = (advertiser === "all" || rowAdvertiser === advertiser)
+            && (period === "all" || rowPeriod === period);
+          row.style.display = isVisible ? "" : "none";
+          if (isVisible) visibleCount += 1;
+        });
+        setEmptyRow(spendTable, visibleCount);
+      };
+
+      const filterEfficiencyTable = (advertiser, period, product) => {
+        let visibleCount = 0;
+        efficiencyTable.querySelectorAll("tbody tr:not(.empty-row)").forEach((row) => {
+          const rowText = row.cells[0].textContent;
+          const rowAdvertiser = getAdvertiser(rowText);
+          const rowProduct = getProduct(rowText);
+          const isVisible = (advertiser === "all" || rowAdvertiser === advertiser)
+            && (product === "all" || rowProduct === product);
+          row.style.display = isVisible ? "" : "none";
+          if (isVisible) visibleCount += 1;
+        });
+
+        const selectedQuarterIndex = quarterCellIndex[period];
+        Array.from(efficiencyTable.rows).forEach((row) => {
+          Array.from(row.cells).forEach((cell, index) => {
+            if (index >= 1 && index <= 6) {
+              cell.style.display = period === "all" || index === selectedQuarterIndex ? "" : "none";
+            }
+            if (index >= 7 && index <= 8) {
+              cell.style.display = period === "all" || period === "26Q2" ? "" : "none";
+            }
+          });
+        });
+
+        setEmptyRow(efficiencyTable, visibleCount);
+      };
+
+      const applyFilters = () => {
+        const advertiser = advertiserFilter.value;
+        const period = periodFilter.value;
+        const product = productFilter.value;
+        filterSpendTable(advertiser, period);
+        filterEfficiencyTable(advertiser, period, product);
+      };
+
+      [advertiserFilter, periodFilter, productFilter].forEach((control) => {
+        control.addEventListener("change", applyFilters);
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
